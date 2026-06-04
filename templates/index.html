@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>RechargeHub</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Navbar -->
+
+        <div class="navbar">
+
+            <div class="logo">
+                RechargeHub
+            </div>
+
+        </div>
+
+        <!-- Hero Section -->
+
+        <div class="hero">
+
+            <h1>
+                Fast Mobile Recharge
+            </h1>
+
+            <p>
+                Recharge your mobile instantly with secure payments and exciting offers.
+            </p>
+
+        </div>
+
+        <!-- Tabs -->
+
+        <div class="tabs">
+
+            <div class="tab active">
+                📱
+                <span>Mobile</span>
+            </div>
+
+            <div class="tab">
+                📺
+                <span>DTH</span>
+            </div>
+
+            <div class="tab">
+                ⚡
+                <span>Electricity</span>
+            </div>
+
+            <div class="tab">
+                💧
+                <span>Water</span>
+            </div>
+
+        </div>
+
+        <!-- Recharge Card -->
+
+        <div class="recharge-card">
+
+            <h2>
+                Mobile Recharge
+            </h2>
+
+            <div class="input-group">
+
+                <label>
+                    Mobile Number
+                </label>
+
+                <input
+                    type="text"
+                    id="mobile"
+                    placeholder="Enter mobile number"
+                    required
+                >
+
+            </div>
+
+            <button onclick="goToPlans()">
+                Continue Recharge
+            </button>
+
+        </div>
+
+        <!-- Offer Card -->
+
+        <div class="offer-card">
+
+            <div>
+
+                <h3>
+                    Get 20% Cashback
+                </h3>
+
+                <p>
+                    On your first recharge payment.
+                </p>
+
+            </div>
+
+            <button class="offer-btn">
+                Claim
+            </button>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        function goToPlans(){
+
+            let mobile =
+                document.getElementById("mobile").value;
+
+            if(mobile.length != 10){
+
+                alert("Enter valid mobile number");
+
+                return;
+            }
+
+            window.location.href =
+                "/plans-by-mobile/" + mobile;
+        }
+
+    </script>
+
+</body>
+
+</html>

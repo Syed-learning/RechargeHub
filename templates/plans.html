@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Recharge Plans</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Navbar -->
+
+        <div class="navbar">
+
+            <div class="logo">
+                RechargeHub
+            </div>
+
+        </div>
+
+        <!-- Hero Section -->
+
+        <div class="hero">
+
+            <h1>
+                {{ operator }} Plans
+            </h1>
+
+            <p>
+                Choose the best recharge plan for your mobile number.
+            </p>
+
+        </div>
+
+        <!-- Plans List -->
+
+        {% for plan in plans %}
+
+        <div class="recharge-card">
+
+            <h2>
+                {{ plan.plan_name }}
+            </h2>
+
+            <p>
+                Price: ₹{{ plan.price }}
+            </p>
+
+            <br>
+
+            <p>
+                Validity: {{ plan.validity }}
+            </p>
+
+            <br>
+
+            <button
+                onclick="
+                    window.location.href=
+                    '/payment-page/{{ plan.id }}/{{ mobile }}'
+                "
+            >
+                Select Plan
+            </button>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</body>
+
+</html>

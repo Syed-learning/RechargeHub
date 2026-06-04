@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Recharge Payment</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <div class="navbar">
+
+            <div class="logo">
+                RechargeHub
+            </div>
+
+        </div>
+
+        <div class="hero">
+
+            <h1>
+                Payment Page
+            </h1>
+
+            <p>
+                Complete your recharge securely.
+            </p>
+
+        </div>
+
+        <div class="recharge-card">
+
+            <h2>
+                {{ plan.plan_name }}
+            </h2>
+
+            <p>
+                Operator: {{ plan.operator }}
+            </p>
+
+            <br>
+
+            <p>
+                Price: ₹{{ plan.price }}
+            </p>
+
+            <br>
+
+            <p>
+                Mobile: {{ mobile }}
+            </p>
+
+            <br>
+
+            <div class="input-group">
+
+                <label>
+                    Select Bank
+                </label>
+
+                <select id="bank">
+
+                    <option value="HDFC">HDFC</option>
+
+                    <option value="SBI">SBI</option>
+
+                    <option value="ICICI">ICICI</option>
+
+                </select>
+
+            </div>
+
+            <div class="input-group">
+
+                <label>
+                    Enter UPI PIN
+                </label>
+
+                <input
+                    type="password"
+                    id="pin"
+                    placeholder="Enter 4 Digit PIN"
+                >
+
+            </div>
+
+            <button onclick="payNow()">
+                Pay & Recharge
+            </button>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        async function payNow() {
+
+            let bank =
+                document.getElementById("bank").value;
+
+            let pin =
+                document.getElementById("pin").value;
+
+            if(pin.length != 4){
+
+                alert("Invalid UPI PIN");
+
+                return;
+            }
+
+            let response = await fetch(
+                "/recharge/by-plan/",
+                {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+
+                        mobile_number: "{{ mobile }}",
+
+                        plan_id: Number("{{ plan.id }}"),
+
+                        bank_name: bank,
+
+                        pin: pin
+                    })
+                }
+            );
+
+            let data = await response.json();
+
+            alert(data.message);
+        }
+
+    </script>
+
+</body>
+
+</html>

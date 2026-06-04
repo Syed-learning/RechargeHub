@@ -1,0 +1,238 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:
+    linear-gradient(
+        rgba(0,0,0,0.75),
+        rgba(0,0,0,0.85)
+    ),
+    url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    color:white;
+}
+
+.app-container{
+
+    width:420px;
+
+    background:rgba(255,255,255,0.08);
+
+    border:1px solid rgba(255,255,255,0.1);
+
+    backdrop-filter:blur(14px);
+
+    border-radius:28px;
+
+    padding:25px;
+
+    box-shadow:0 10px 40px rgba(0,0,0,0.5);
+}
+
+.navbar{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:30px;
+}
+
+.logo{
+
+    font-size:28px;
+    font-weight:700;
+
+    color:#ff003c;
+}
+
+.hero h1{
+
+    font-size:42px;
+
+    line-height:1.2;
+
+    margin-bottom:15px;
+}
+
+.hero p{
+
+    color:#d3d3d3;
+
+    margin-bottom:35px;
+}
+
+.tabs{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin-bottom:30px;
+}
+
+.tab{
+
+    width:90px;
+
+    height:80px;
+
+    border-radius:18px;
+
+    background:rgba(255,255,255,0.06);
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:8px;
+
+    transition:0.3s;
+}
+
+.tab:hover{
+
+    background:#ff003c;
+
+    transform:translateY(-5px);
+}
+
+.active{
+
+    background:#ff003c;
+}
+
+.recharge-card{
+
+    background:rgba(255,255,255,0.06);
+
+    padding:25px;
+
+    border-radius:24px;
+
+    margin-bottom:25px;
+}
+
+.recharge-card h2{
+
+    margin-bottom:20px;
+}
+
+.input-group{
+
+    margin-bottom:18px;
+}
+
+.input-group label{
+
+    display:block;
+
+    margin-bottom:8px;
+}
+
+input,
+select{
+
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:rgba(255,255,255,0.08);
+
+    color:white;
+
+    font-size:15px;
+
+    outline:none;
+}
+
+select option{
+
+    color:black;
+}
+
+button{
+
+    width:100%;
+
+    padding:16px;
+
+    border:none;
+
+    border-radius:16px;
+
+    background:#ff003c;
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+button:hover{
+
+    transform:scale(1.03);
+
+    background:#ff1f57;
+}
+
+.offer-card{
+
+    background:
+    linear-gradient(
+        135deg,
+        #ff003c,
+        #7a001f
+    );
+
+    border-radius:22px;
+
+    padding:22px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+}
+
+.offer-btn{
+
+    width:auto;
+
+    padding:10px 16px;
+
+    background:white;
+
+    color:#ff003c;
+}
